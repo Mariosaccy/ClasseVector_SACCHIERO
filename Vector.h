@@ -48,6 +48,13 @@ class Vector {
 
     friend  std::ostream& operator<<(std::ostream& os, const Vector &vector);
 
+
+    // bonus
+    void insert(int pos, int value);
+    void erase(int index);
+
+    friend bool operator==(const Vector& lhs, const Vector& r);
+
 };
 
 

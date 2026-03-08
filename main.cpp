@@ -80,5 +80,22 @@ int main() {
     std::cout << "v dopo clear: " << v << std::endl;
     std::cout << "isEmpty: " << (v.isEmpty() ? "si" : "no") << std::endl;
 
+    // test bonus
+    std::cout << "\n=== bonus ===" << std::endl;
+    Vector b;
+    b.push_back(10);
+    b.push_back(20);
+    b.push_back(30);
+    b.insert(1, 99);
+    std::cout << "dopo insert(1, 99): " << b << std::endl;
+    b.erase(2);
+    std::cout << "dopo erase(2): " << b << std::endl;
+
+    Vector b2(b);
+    std::cout << "b == b2: " << (b == b2 ? "si" : "no") << std::endl;
+    b2.push_back(999);
+    std::cout << "b == b2 dopo push_back: " << (b == b2 ? "si" : "no") << std::endl;
+
+
     return 0;
 }

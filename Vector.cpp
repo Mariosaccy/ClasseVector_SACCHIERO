@@ -212,3 +212,42 @@ std::ostream& operator<<(std::ostream& os, const Vector& vector) {
     os << "]";
     return os;
 }
+
+
+void Vector::insert(int index, int value) {
+    if (index >= 0 && index < size) {
+        if (size == capacity) {
+            int newCap = (capacity == 0) ? 1 : capacity * 2;
+            reserve(newCap);
+        }
+
+        // sposta gli elementi di un passo
+        for (int i = size-1; i >= index; --i) {
+            data[i+1] = data[i];
+        }
+
+        data[index] = value;
+        size++;
+    }
+}
+
+void Vector::erase(int index) {
+    if (index >= 0 && index < size) {
+        for (int i = index; i < size-1; ++i) {
+            data[i] = data[i + 1];
+        }
+        size--;
+    }
+}
+
+bool operator==(const Vector& lhs, const Vector& rhs) {
+    if (lhs.getSize() != rhs.getSize()) {
+        return false;
+    }
+    for (int i = 0; i < lhs.getSize(); ++i) {
+        if (lhs.at(i) != rhs.at(i)) {
+            return false;
+        }
+    }
+    return true;
+}
